@@ -32,6 +32,17 @@ const GAMES = [
     desc: "Click to gain magical power, train, rebirth, defeat bosses, and collect loot and pets to grow stronger.",
   },
   {
+    name: "+1 Sumo Evolution",
+    role: "Owner",
+    contribution: "Created and developed as a solo project.",
+    studio: "Dohyo Games",
+    visits: 28920,
+    universeId: 10771012971,
+    link: "https://www.roblox.com/games/94894998039968/1-Sumo-Evolution",
+    image: "assets/games/Sumo-Evolution.png",
+    desc: "Click and train to gain weight, unlock food, battle other players, and rebirth for permanent boosts.",
+  },
+  {
     name: "Build to Survive a Nuke 💣",
     role: "Programmer",
     contribution: "Shipped gameplay systems with the studio team.",
