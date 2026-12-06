@@ -10,6 +10,39 @@
 
 const GAMES = [
   {
+    name: "+1 Princess Evolution 👑",
+    role: "Programmer",
+    contribution: "Shipped gameplay systems with the dev group.",
+    studio: "+1 Spidey Evolution",
+    visits: 97000,
+    universeId: 10779084696,
+    link: "https://www.roblox.com/games/72583828176699/1-Princess-Evolution",
+    image: "assets/games/Princess-Evolution.png",
+    desc: "Click to gain strength, defeat villains to unlock new kingdoms, and unlock legendary princesses as you grow stronger.",
+  },
+  {
+    name: "+1 Sandworm Evolution 🐛",
+    role: "Programmer",
+    contribution: "Shipped gameplay systems with the dev group.",
+    studio: "+1 Spidey Evolution",
+    visits: 23000,
+    universeId: 10780052804,
+    link: "https://www.roblox.com/games/72767850460022/1-Sandworm-Evolution",
+    image: "assets/games/Sandworm-Evolution.png",
+    desc: "Click to gain power, burst out of the sand to beat enemies, clear stages into new deserts, and evolve into giant worms.",
+  },
+  {
+    name: "+1 Killer Evolution",
+    role: "Programmer",
+    contribution: "Shipped gameplay systems with the dev group.",
+    studio: "+1 Spidey Evolution",
+    visits: 6000,
+    universeId: 10780900693,
+    link: "https://www.roblox.com/games/95653238490410/1-Killer-Evolution",
+    image: "assets/games/Killer-Evolution.png",
+    desc: "Click to gain power, evolve into deadlier killers, and take on other players.",
+  },
+  {
     name: "Dubai RP 🏡",
     role: "Contributor",
     contribution: "Shipped 1 update.",
@@ -190,6 +223,10 @@ function formatHeroVisits(n) {
   return String(n);
 }
 
+/* ---- Most visits first (re-sorted when live counts arrive) ---- */
+const byVisits = (a, b) => (Number(b.visits) || 0) - (Number(a.visits) || 0);
+GAMES.sort(byVisits);
+
 /* ---- Hero stats from the GAMES list ---- */
 const totalVisits = GAMES.reduce((sum, game) => sum + (Number(game.visits) || 0), 0);
 const visitsEl = document.getElementById("statVisits");
@@ -217,6 +254,7 @@ for (const game of GAMES) {
       ${game.contribution ? `<p class="card-contrib">${game.contribution}</p>` : ""}
       ${game.desc ? `<p class="card-desc">${game.desc}</p>` : ""}
     </div>`;
+  game.card = card;
   gameGrid.appendChild(card);
 }
 
@@ -281,6 +319,8 @@ function applyLiveVisits(visitsByUniverse) {
     const live = visitsByUniverse[id] ?? visitsByUniverse[Number(id)];
     if (typeof live === "number") badge.textContent = `▶ ${formatVisits(live)} visits`;
   });
+  GAMES.sort(byVisits);
+  for (const game of GAMES) gameGrid.appendChild(game.card);
   if (visitsEl) {
     const total = GAMES.reduce((sum, game) => sum + (Number(game.visits) || 0), 0);
     visitsEl.textContent = formatHeroVisits(total);
